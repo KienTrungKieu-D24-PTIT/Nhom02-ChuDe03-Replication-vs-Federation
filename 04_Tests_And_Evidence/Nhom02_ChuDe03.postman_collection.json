@@ -54,9 +54,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{acad}}/api/academic/health"
-            }
+            "url": "{{acad}}/api/academic/health"
           }
         },
         {
@@ -75,9 +73,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fin}}/api/finance/health"
-            }
+            "url": "{{fin}}/api/finance/health"
           }
         },
         {
@@ -96,9 +92,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/health"
-            }
+            "url": "{{fed}}/api/federation/health"
           }
         },
         {
@@ -117,9 +111,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/health"
-            }
+            "url": "{{rep}}/api/replication/health"
           }
         },
         {
@@ -147,9 +139,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/{{sid}}?semester={{sem}}"
-            }
+            "url": "{{fed}}/api/federation/student-report/{{sid}}?semester={{sem}}"
           }
         },
         {
@@ -176,9 +166,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
-            }
+            "url": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
           }
         }
       ],
@@ -212,9 +200,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{fin}}/api/finance/tuition/{{sid}}"
-            },
+            "url": "{{fin}}/api/finance/tuition/{{sid}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"semester\": \"{{sem}}\",\n  \"tuition_fee\": 15000000,\n  \"note\": \"KT2 - doi hoc phi thuc nghiem\"\n}",
@@ -245,9 +231,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/{{sid}}?semester={{sem}}"
-            }
+            "url": "{{fed}}/api/federation/student-report/{{sid}}?semester={{sem}}"
           }
         },
         {
@@ -269,9 +253,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
-            },
+            "url": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}",
             "description": "Chay NGAY sau buoc 1. Neu Sync Worker vua chay xong thi test nay co the fail: tam dung Sync Worker khi chup bang chung."
           }
         },
@@ -291,9 +273,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/sync/trigger"
-            }
+            "url": "{{rep}}/api/replication/sync/trigger"
           }
         },
         {
@@ -314,9 +294,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
-            }
+            "url": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
           }
         },
         {
@@ -341,9 +319,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{fin}}/api/finance/tuition/{{sid}}"
-            },
+            "url": "{{fin}}/api/finance/tuition/{{sid}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"semester\": \"{{sem}}\",\n  \"tuition_fee\": 12500000,\n  \"note\": \"KT2 - hoan lai hoc phi\"\n}",
@@ -371,9 +347,7 @@
           "request": {
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/sync/trigger"
-            }
+            "url": "{{rep}}/api/replication/sync/trigger"
           }
         }
       ],
@@ -402,9 +376,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/{{sid}}?semester={{sem}}"
-            }
+            "url": "{{fed}}/api/federation/student-report/{{sid}}?semester={{sem}}"
           }
         },
         {
@@ -429,9 +401,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
-            }
+            "url": "{{rep}}/api/replication/student-report/{{sid}}?semester={{sem}}"
           }
         }
       ],
@@ -457,9 +427,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/SV1?semester={{sem}}"
-            }
+            "url": "{{fed}}/api/federation/student-report/SV1?semester={{sem}}"
           }
         },
         {
@@ -479,9 +447,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/{{sid}}"
-            }
+            "url": "{{fed}}/api/federation/student-report/{{sid}}"
           }
         },
         {
@@ -501,9 +467,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/{{sid}}?semester=2026-4"
-            }
+            "url": "{{fed}}/api/federation/student-report/{{sid}}?semester=2026-4"
           }
         },
         {
@@ -523,9 +487,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/SV9999?semester={{sem}}"
-            }
+            "url": "{{fed}}/api/federation/student-report/SV9999?semester={{sem}}"
           }
         },
         {
@@ -545,9 +507,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fed}}/api/federation/student-report/{{sid}}?semester=2025-1"
-            }
+            "url": "{{fed}}/api/federation/student-report/{{sid}}?semester=2025-1"
           }
         },
         {
@@ -567,9 +527,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/SV1?semester={{sem}}"
-            }
+            "url": "{{rep}}/api/replication/student-report/SV1?semester={{sem}}"
           }
         },
         {
@@ -589,9 +547,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}"
-            }
+            "url": "{{rep}}/api/replication/student-report/{{sid}}"
           }
         },
         {
@@ -611,9 +567,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}?semester=2026-4"
-            }
+            "url": "{{rep}}/api/replication/student-report/{{sid}}?semester=2026-4"
           }
         },
         {
@@ -633,9 +587,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/SV9999?semester={{sem}}"
-            }
+            "url": "{{rep}}/api/replication/student-report/SV9999?semester={{sem}}"
           }
         },
         {
@@ -655,9 +607,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{rep}}/api/replication/student-report/{{sid}}?semester=2025-1"
-            }
+            "url": "{{rep}}/api/replication/student-report/{{sid}}?semester=2025-1"
           }
         },
         {
@@ -677,9 +627,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{acad}}/api/academic/students/SV9999"
-            }
+            "url": "{{acad}}/api/academic/students/SV9999"
           }
         },
         {
@@ -699,9 +647,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{fin}}/api/finance/tuition/{{sid}}"
-            }
+            "url": "{{fin}}/api/finance/tuition/{{sid}}"
           }
         },
         {
@@ -726,9 +672,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{fin}}/api/finance/tuition/{{sid}}"
-            },
+            "url": "{{fin}}/api/finance/tuition/{{sid}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"semester\": \"{{sem}}\",\n  \"tuition_fee\": 0\n}",
@@ -762,9 +706,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{fin}}/api/finance/tuition/SV9999"
-            },
+            "url": "{{fin}}/api/finance/tuition/SV9999",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"semester\": \"{{sem}}\",\n  \"tuition_fee\": 15000000\n}",
