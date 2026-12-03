@@ -13,3 +13,21 @@
   1. Nap `00`, `01`, `02` SQL vao MySQL.
   2. Chay `python scripts\seed_data.py --count 50 --semester 2026-1`.
   3. Chay `academic_app.py` va `finance_app.py`, kiem tra `/api/academic/health`, `/api/finance/health` va `PUT /api/finance/tuition/SV0001`.
+
+
+## Moc v2_SV2 (SV3 - 03/12/2026)
+- **Nguoi nghiem thu:** SV3 - Dao Tuan Duy (B24DCCC090)
+- **Nguoi ban giao:** SV2 - Pham Minh Tuan (B24DCCC279) - nhanh `feat/sv2-replication` / tag `v2_SV2`
+- **Ket qua:** PASS
+- **Cach nghiem thu:** Gop `origin/feat/sv2-replication` vao nhanh thu nghiem, nap `03_init_reporting.sql` vao MySQL (3 bang `rep_academic_students`, `rep_finance_tuition`, `sync_history`), bat `replication_app.py` (:5004), chay `python services\replication_sync.py --once` (khong chay vong lap sync).
+- **Cac ca da kiem tra lai:**
+  - Health `:5004` tra 200 OK.
+  - `GET /student-report/SV0001?semester=2026-1` tra `DATA_REPLICATION`, co `last_synced_at_utc`, `data_age_seconds`, `is_stale_warning`; du lieu `PAID`, 12,500,000.
+  - Stale/Updated: sau PUT hoc phi 12.5tr -> 15tr, `:5004` con gia tri cu (`PAID`) truoc sync; sau `POST /sync/trigger` (200, `SUCCESS`, 50/50) tra gia tri moi (`PARTIAL`, 15,000,000).
+  - Khi tat `:5002`, `GET :5004` van tra 200 voi snapshot cu.
+  - Loi chuan: 400 `INVALID_INPUT` (student_id sai, thieu semester, semester sai) va 404 `NOT_FOUND` (SV9999, hoc ky 2025-1).
+  - Chay lai `measure_storage.py` tren may SV3: `S_reporting_total` = [... KB] (SV2 bao cao 48.00 KB).
+- **Chua tu kiem tra lai (dua tren bang chung cua SV2):** `POST /sync/trigger` tra 503 va ghi `FAILED` khi nguon loi.
+- **Ghi chu cho SV2:**
+  1. Dong `Additional_replicated_business_data -> 0.00 KB` trong bao cao `measure_storage.py` de gay hieu nham, vi hai bang `rep_*` van chiem 32 KB; nen doi nhan hoac chu thich.
+  2. Anh baseline Replication co `is_stale_warning = true` khi khong chay vong lap sync; nen chu thich khi dua vao bao cao.
