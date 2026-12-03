@@ -1,0 +1,14 @@
+record_type,database_name,table_name,approx_rows,data_bytes,index_bytes,total_bytes,total_kb,note,measured_at_utc
+TABLE,academic_db,enrollments,50,16384,16384,32768,32.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+TABLE,academic_db,students,50,16384,0,16384,16.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+TABLE,finance_db,finance_audit_log,10,16384,0,16384,16.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+TABLE,finance_db,tuition_records,50,16384,16384,32768,32.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+TABLE,reporting_db,rep_academic_students,50,16384,0,16384,16.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+TABLE,reporting_db,rep_finance_tuition,50,16384,0,16384,16.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+TABLE,reporting_db,sync_history,6,16384,0,16384,16.0,InnoDB page-level statistics after ANALYZE TABLE,2026-12-03T06:27:20.396598Z
+SUMMARY,academic_db + finance_db,S_sources_total,160,65536,32768,98304,96.0,Tong dung luong 2 CSDL nguon,2026-12-03T06:27:20.396598Z
+SUMMARY,reporting_db,S_rep_academic,50,16384,0,16384,16.0,Ban sao hoc vu (rep_academic_students),2026-12-03T06:27:20.396598Z
+SUMMARY,reporting_db,S_rep_finance,50,16384,0,16384,16.0,Ban sao hoc phi (rep_finance_tuition),2026-12-03T06:27:20.396598Z
+SUMMARY,reporting_db,S_sync_meta,6,16384,0,16384,16.0,Metadata lich su dong bo (sync_history),2026-12-03T06:27:20.396598Z
+SUMMARY,reporting_db,S_reporting_total,106,49152,0,49152,48.0,Tong dung luong ban sao + metadata cua Data Replication,2026-12-03T06:27:20.396598Z
+SUMMARY,federation_simulated,Additional_replicated_business_data,0,0,0,0,0.0,Federation khong duy tri ban sao du lieu nghiep vu (0 KB),2026-12-03T06:27:20.396598Z
