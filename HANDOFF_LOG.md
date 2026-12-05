@@ -47,7 +47,7 @@
   - Stale/Updated: sau PUT hoc phi 12.5tr -> 15tr, `:5004` con gia tri cu (`PAID`) truoc sync; sau `POST /sync/trigger` (200, `SUCCESS`, 50/50) tra gia tri moi (`PARTIAL`, 15,000,000).
   - Khi tat `:5002`, `GET :5004` van tra 200 voi snapshot cu.
   - Loi chuan: 400 `INVALID_INPUT` (student_id sai, thieu semester, semester sai) va 404 `NOT_FOUND` (SV9999, hoc ky 2025-1).
-  - Chay lai `measure_storage.py` tren may SV3: `S_reporting_total` = [... KB] (SV2 bao cao 48.00 KB).
+  - Chay lai `measure_storage.py` tren may SV3: `S_reporting_total` = 48.00 KB (SV2 bao cao 48.00 KB).
 - **Chua tu kiem tra lai (dua tren bang chung cua SV2):** `POST /sync/trigger` tra 503 va ghi `FAILED` khi nguon loi.
 - **Ghi chu cho SV2:**
   1. Dong `Additional_replicated_business_data -> 0.00 KB` trong bao cao `measure_storage.py` de gay hieu nham, vi hai bang `rep_*` van chiem 32 KB; nen doi nhan hoac chu thich.
@@ -62,3 +62,4 @@
   - Health check ca 4 service (`:5001`, `:5002`, `:5003`, `:5004`) deu tra `200 OK`.
   - KT1 song song `SV0001?semester=2026-1`: Federation (`FEDERATION_SIMULATED`, `29.85ms`, `data_age_seconds=0.0`) va Replication (`DATA_REPLICATION`, `8.75ms`, `data_age_seconds=0.71`) khop du lieu `12,500,000` (`PAID`).
   - Ngoai le tren `:5003` chuan contract: `400 INVALID_INPUT` (sai ma SV, thieu `semester`), `404 NOT_FOUND` (`SV9999`), va `503 SOURCE_UNAVAILABLE` khi tat `:5002` (trong khi `:5004` van tra `200 OK`).
+  - Doi chieu 4 tep CSV goc: dung luong `S_reporting_total = 48.00 KB` khop tren ca may SV2 va SV3; benchmark `n=100` khong loi (Replication Avg `31.391ms` / P95 `46.560ms` vs Federation Avg `77.814ms` / P95 `110.311ms`).
