@@ -52,3 +52,13 @@
 - **Ghi chu cho SV2:**
   1. Dong `Additional_replicated_business_data -> 0.00 KB` trong bao cao `measure_storage.py` de gay hieu nham, vi hai bang `rep_*` van chiem 32 KB; nen doi nhan hoac chu thich.
   2. Anh baseline Replication co `is_stale_warning = true` khi khong chay vong lap sync; nen chu thich khi dua vao bao cao.
+
+## Nghiem thu cheo v3_SV3 & Hop nhat nhanh main (SV1 - 05/12/2026)
+- **Nguoi nghiem thu:** SV1 - Kieu Trung Kien (B24DCCC169)
+- **Nguoi ban giao:** SV3 - Dao Tuan Duy (B24DCCC090) - nhanh `feat/sv3-federation-tests` / tag `v3_SV3`, `v3_SV3_evidence`
+- **Ket qua:** PASS
+- **Noi dung da kiem tra tren nhanh `main` hop nhat (4 service + MySQL 9.2.0):**
+  - Nap thanh cong `03_init_reporting.sql`, `replication_sync.py --once` dong bo `50/50` ban ghi (`115.68ms`).
+  - Health check ca 4 service (`:5001`, `:5002`, `:5003`, `:5004`) deu tra `200 OK`.
+  - KT1 song song `SV0001?semester=2026-1`: Federation (`FEDERATION_SIMULATED`, `29.85ms`, `data_age_seconds=0.0`) va Replication (`DATA_REPLICATION`, `8.75ms`, `data_age_seconds=0.71`) khop du lieu `12,500,000` (`PAID`).
+  - Ngoai le tren `:5003` chuan contract: `400 INVALID_INPUT` (sai ma SV, thieu `semester`), `404 NOT_FOUND` (`SV9999`), va `503 SOURCE_UNAVAILABLE` khi tat `:5002` (trong khi `:5004` van tra `200 OK`).
