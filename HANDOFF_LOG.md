@@ -9,7 +9,29 @@
   - `03_SourceCode/services/db_config.py`, `academic_app.py` (:5001), `finance_app.py` (:5002)
   - `03_SourceCode/scripts/seed_data.py` (50 SV gia lap, SV0001 = 12,500,000 PAID)
 - **Ket qua tu kiem thu:** Health check 200 OK, bulk list 50 ban ghi, loi 400/404 chuan, PUT cap nhat hoc phi nguyen tu (PAID -> PARTIAL) + ghi `finance_audit_log` thanh cong. Da reset du lieu ve trang thai sach.
+- **Ket qua nghiem thu cheo (SV2 - 03/12/2026):** PASS. Da chay lai SQL `00/01/02`, `seed_data.py --count 50 --semester 2026-1`, kiem thu health/bulk/400/404 va PUT atomic transaction (PAID -> PARTIAL, timestamp `updated_at == changed_at` trong `finance_audit_log`) thanh cong.
 - **Lenh chay nhanh de nghiem thu:**
   1. Nap `00`, `01`, `02` SQL vao MySQL.
   2. Chay `python scripts\seed_data.py --count 50 --semester 2026-1`.
   3. Chay `academic_app.py` va `finance_app.py`, kiem tra `/api/academic/health`, `/api/finance/health` va `PUT /api/finance/tuition/SV0001`.
+
+## Moc v2_SV2 (03/12/2026)
+- **Nguoi ban giao:** SV2 - Pham Minh Tuan (B24DCCC279)
+- **Nguoi nghiem thu cheo:** SV3 - Dao Tuan Duy (B24DCCC090)
+- **Nhanh / Tag:** `feat/sv2-replication` / `v2_SV2`
+- **Cac tep da hoan thien:**
+  - `03_SourceCode/sql/03_init_reporting.sql` (`rep_academic_students`, `rep_finance_tuition`, `sync_history` voi `DATETIME(6)` UTC & `RUNNING/SUCCESS/FAILED`)
+  - `03_SourceCode/services/replication_sync.py` (Sync Worker doc REST API `:5001` & `:5002`, Fetch-All-First -> Atomic Upsert, chu ky 60s)
+  - `03_SourceCode/services/replication_app.py` (:5004 - `/health`, `/student-report/<id>?semester=`, `/sync/trigger`, `/sync/status`)
+  - `03_SourceCode/scripts/measure_storage.py` (chay `ANALYZE TABLE` va xuat tach bach 3 bang `reporting_db` + tong)
+  - `02_Diagrams/Replication_Data_Flow.png`
+  - `05_Raw_Metrics/storage_report.csv`, `05_Raw_Metrics/sync_history_export.csv`
+  - `04_Tests_And_Evidence/KT1..KT5` (16 anh minh chung chup Postman & PowerShell co timestamp)
+- **Ket qua tu kiem thu:** Health 200 OK; `replication_sync.py --once` dong bo 50/50 ban ghi thanh cong; da xac minh du lieu Stale truoc sync vs Updated sau sync; khi tat `:5002`, `POST /sync/trigger` tra `503` + ghi `FAILED` va bao toan snapshot cu (khong ghi nua voi), con `GET :5004` van tra `200 OK` (100% san sang); loi `400/404` chuan; `measure_storage.py` xuat tach bach dung luong (`S_reporting_total = 48.00 KB` vs `0.00 KB` ban sao nghiep vu cho Federation). Da reset du lieu sach va sync ban chuan.
+- **Lenh chay nhanh de nghiem thu:**
+  1. Nap `03_SourceCode/sql/03_init_reporting.sql` vao MySQL (bang tai khoan co quyen DDL nhu `root`).
+  2. Bat `academic_app.py` (:5001), `finance_app.py` (:5002) va `replication_app.py` (:5004).
+  3. Chay `python services\replication_sync.py --once` (hoac chay chu ky 60s), kiem tra `GET :5004/api/replication/student-report/SV0001?semester=2026-1`.
+  4. Thu tat `:5002` va goi `POST :5004/api/replication/sync/trigger` (xac nhan `503 FAILED`, `GET :5004` van `200 OK`).
+  5. Chay `python scripts\measure_storage.py`.
+
