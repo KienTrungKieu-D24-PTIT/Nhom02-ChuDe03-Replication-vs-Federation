@@ -1,0 +1,3 @@
+approach,n,min_ms,median_p50_ms,average_ms,p95_ms,max_ms,failed_requests
+FEDERATION,100,33.202,78.132,77.814,110.311,112.944,0
+REPLICATION,100,2.975,30.578,31.391,46.56,48.656,0
