@@ -63,3 +63,15 @@
   - KT1 song song `SV0001?semester=2026-1`: Federation (`FEDERATION_SIMULATED`, `29.85ms`, `data_age_seconds=0.0`) va Replication (`DATA_REPLICATION`, `8.75ms`, `data_age_seconds=0.71`) khop du lieu `12,500,000` (`PAID`).
   - Ngoai le tren `:5003` chuan contract: `400 INVALID_INPUT` (sai ma SV, thieu `semester`), `404 NOT_FOUND` (`SV9999`), va `503 SOURCE_UNAVAILABLE` khi tat `:5002` (trong khi `:5004` van tra `200 OK`).
   - Doi chieu 4 tep CSV goc: dung luong `S_reporting_total = 48.00 KB` khop tren ca may SV2 va SV3; benchmark `n=100` khong loi (Replication Avg `31.391ms` / P95 `46.560ms` vs Federation Avg `77.814ms` / P95 `110.311ms`).
+
+## Kiem chung tai lap KT6 tren nhanh main sach (SV2 - 05/12/2026)
+- **Nguoi thuc hien:** SV2 - Pham Minh Tuan (B24DCCC279)
+- **Moi truong & Thu muc sach:** Clone moi nhanh `main` vao thu muc sach (`Bai tap cuoi ki/Nhom02-ChuDe03-Replication-vs-Federation`), Python `3.13.1` (`venv` moi + `requirements.txt`), `.env` tu `.env.example`, MySQL `9.2.0` (`academic_db`, `finance_db`, `reporting_db` san co dung schema `00..03`, xoa du lieu cu & seed lai `50` SV voi `seed_data.py --count 50 --semester 2026-1`).
+- **Ket qua:** PASS (100% kich ban KT1, KT2, KT3 chay qua `run_all.bat` & Postman Runner)
+  - **KT1_Baseline:** `15/15` assertions PASS (`961ms`) — ca 4 `/health` (`:5001`..`:5004`) tra `200 OK`; Federation (`FEDERATION_SIMULATED`) va Replication (`DATA_REPLICATION`) khop `SV0001` (`12,500,000`, `PAID`).
+  - **KT2_Update_Tuition:** `12/12` assertions PASS (`1s 193ms`) — `PUT :5002` doi `12.5tr -> 15tr` (`PAID -> PARTIAL`), Federation thay ngay, Replication truoc sync giu `12.5tr` (`PAID`), sau `POST /sync/trigger` cap nhat `15tr` (`PARTIAL`), roi hoan tac ve `12.5tr` (`PAID`) va sync lai sach.
+  - **KT3_Finance_Outage:** `7/7` assertions PASS (`2s 682ms`) — khi tat `:5002`, Federation `:5003` tra `503 SOURCE_UNAVAILABLE` (`failed_source: finance-service`), trong khi Replication `:5004` van tra `200 OK` (`10ms`) tu snapshot `reporting_db`.
+- **Minh chung luu kem (`04_Tests_And_Evidence/KT6_Reproducibility/`):**
+  - `KT6_Repro_01_KT1_baseline.png`
+  - `KT6_Repro_02_KT2_update_tuition.png`
+  - `KT6_Repro_03_KT3_finance_outage.png`
